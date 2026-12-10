@@ -19,9 +19,12 @@
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans:  'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 
-  --wrap: 1140px;
-  --pad: clamp(1.25rem, 5vw, 3rem);
-  --section-y: clamp(4rem, 10vw, 8rem);
+  /* Container grows with the viewport on large screens instead of staying
+     pinned at 1140px, which left wide empty margins on desktop monitors.
+     Capped so lines of body copy still stay within a readable measure. */
+  --wrap: clamp(1140px, 88vw, 1520px);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --section-y: clamp(4rem, 9vw, 10rem);
 
   /* Header height drives the sticky bar and the mobile nav dropdown offset.
      Keep them on one value so they cannot drift apart. */
@@ -241,7 +244,7 @@ strong { font-weight: 500; color: var(--ink); }
     var(--cream);
 }
 
-.hero__inner { position: relative; max-width: 68rem; }
+.hero__inner { position: relative; max-width: min(100%, 78rem); }
 
 .hero h1 { font-size: clamp(2.875rem, 8.5vw, 8rem); margin-bottom: 1.75rem; }
 .hero h1 em { font-style: italic; color: var(--mocha); }
@@ -366,6 +369,11 @@ strong { font-weight: 500; color: var(--ink); }
   .split--even { grid-template-columns: 1fr 1fr; }
   .split--form { grid-template-columns: 6fr 5fr; }
 }
+
+/* With the container now growing on wide screens, body copy inside the
+   two-column bands would otherwise run past a comfortable line length. */
+.split p, .split li,
+.grid--2 p, .grid--2 li { max-width: 66ch; }
 
 /* ---------- portrait ----------------------------------------------------- */
 
