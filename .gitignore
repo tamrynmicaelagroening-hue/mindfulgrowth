@@ -1,0 +1,10 @@
+# Design-review screenshots (not referenced by the site)
+1F520887-8503-4B24-8CE0-DDE5DE01B2D8.PNG
+4C4F8A85-3FC6-48A7-9B8F-A64E1E3EB3C4.PNG
+87EAD7D5-EA3A-4268-88B2-29AE849DE1F6.PNG
+
+# Tooling artifacts
+.gstack/
+
+# macOS
+.DS_Store
